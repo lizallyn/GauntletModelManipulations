@@ -3,7 +3,7 @@ library(viridis)
 library(ggtext)
 source("Plots/plotEaten.R")
 
-times <- 100
+times <- 500
 read.learn_rate <- read.csv("Outputs/Reps_Fear_Manipulations_learn_rate_q0.1_list.csv")
 learn_rate_range <- read.learn_rate$learn_rate
 
@@ -36,7 +36,7 @@ eaten_plot <-
   geom_point(data = read.eaten, aes(x = Value, y = percent_Eaten, color = q), size = 1.5) +
   geom_vline(xintercept = 0.15, linetype = 2) +
   scale_color_manual(values = c("#f9b666", "#EA6D20", "#9E3D22")) +
-  ylim(c(0, 30)) +
+  ylim(c(0, 50)) +
   theme_classic(base_size = 16) + 
   theme(legend.title = ggtext::element_markdown(), axis.title.x = ggtext::element_markdown()) +
   labs(y = "% Run Consumed", x = "Fear Conditioning Learing Rate *L*", 
@@ -44,4 +44,6 @@ eaten_plot <-
 eaten_plot
 
 # ggsave(filename = "fear_sensitivity_q_levels_plot.png", plot = eaten_plot,
-#        device = "png", path = "Plots/Plot Outputs", width = 10, height = 4, units = "in")
+#        device = "png", path = "Plots/Plot Outputs", width = 10, 
+#        height = 4, units = "in")
+

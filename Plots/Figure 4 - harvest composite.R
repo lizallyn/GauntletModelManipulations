@@ -6,7 +6,9 @@ times <- 500
 
 ## Seals Comp Line Plots
 read.seals.base <- read.csv("Outputs/Reps_Base_Run_gauntlet_seals_output.csv")
-read.seals.base <- read.seals.base[,-2]
+read.seals.base <- read.seals.base[-days,-2]
+# last row day 105 not actually run in loop
+
 colnames(read.seals.base) <- c("Day", 1:times)
 seals_for_plot_base <- melt(data = read.seals.base, id.vars = colnames(read.seals.base)[1], 
                             variable.name = "Iteration", value.name = "Gauntlet_Seals")
@@ -23,7 +25,7 @@ seals_plot_base <- #plotSeals(seals_for_plot_base, "Base", "cividis", c(0, 85))
 seals_plot_base
 
 read.seals.nofear <- read.csv("Outputs/Reps_NoFear_Run_During_Low_gauntlet_seals_output.csv")
-read.seals.nofear <- read.seals.nofear[,-2]
+read.seals.nofear <- read.seals.nofear[-days,-2]
 colnames(read.seals.nofear) <- c("Day", 1:times)
 seals_for_plot_nofear_during <- melt(data = read.seals.nofear, id.vars = colnames(read.seals.nofear)[1], 
                                      variable.name = "Iteration", value.name = "Gauntlet_Seals")
@@ -39,7 +41,7 @@ seals_plot_nofear_during_low <- #plotSeals(seals_for_plot_nofear_during, "No Fea
   labs(y = "Number of Seals at the Gauntlet", x = "Day", title = "Section 120")
 
 read.seals.fear <- read.csv("Outputs/Reps_Fear_Run_During_Low_gauntlet_seals_output.csv")
-read.seals.fear <- read.seals.fear[,-2]
+read.seals.fear <- read.seals.fear[-days,-2]
 colnames(read.seals.fear) <- c("Day", 1:times)
 seals_for_plot_fear_during <- melt(data = read.seals.fear, id.vars = colnames(read.seals.fear)[1],
                                    variable.name = "Iteration", value.name = "Gauntlet_Seals")
@@ -106,17 +108,17 @@ ch1_harvest_seals_and_salmon_comp_plot
 
 ## Box and Whisker - Seals Killed
 read.killed <- read.csv("Outputs/Reps_Base_Run_seals_harvested_output.csv")
-read.killed <- data.frame(1:ncol(read.killed[,-1:-2]), as.numeric(colSums(read.killed[,-1:-2], na.rm = T)))
+read.killed <- data.frame(1:ncol(read.killed[-days,-1:-2]), as.numeric(colSums(read.killed[-days,-1:-2], na.rm = T)))
 colnames(read.killed) <- c("Iteration", "Killed")
 killed_base <- read.killed
 
 read.killed <- read.csv("Outputs/Reps_NoFear_Run_During_Low_seals_harvested_output.csv")
-read.killed <- data.frame(1:ncol(read.killed[,-1:-2]), as.numeric(colSums(read.killed[,-1:-2], na.rm = T)))
+read.killed <- data.frame(1:ncol(read.killed[-days,-1:-2]), as.numeric(colSums(read.killed[-days,-1:-2], na.rm = T)))
 colnames(read.killed) <- c("Iteration", "Killed")
 killed_nofear_during_low <- read.killed
 
 read.killed <- read.csv("Outputs/Reps_Fear_Run_During_Low_seals_harvested_output.csv")
-read.killed <- data.frame(1:ncol(read.killed[,-1:-2]), as.numeric(colSums(read.killed[,-1:-2], na.rm = T)))
+read.killed <- data.frame(1:ncol(read.killed[-days,-1:-2]), as.numeric(colSums(read.killed[-days,-1:-2], na.rm = T)))
 colnames(read.killed) <- c("Iteration", "Killed")
 killed_fear_during_low <- read.killed
 

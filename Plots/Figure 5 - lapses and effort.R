@@ -22,7 +22,7 @@ eaten_plot_gaps <- #plotEaten(read.eaten, "Days/Week = (1 - 7)", c(0, 4000), NUL
   ggplot(data = read.eaten) + 
   geom_point(aes(x = Value, y = perc.Eaten), color = "black", size = 1.5) +
   # scale_color_viridis(discrete = F, option = "turbo") +
-  ylim(c(0, 40)) +
+  ylim(c(0, 70)) +
   theme_classic(base_size = 12) + 
   theme(legend.position = "right") +
   labs(y = "% Run Consumed", x = "Lapse Length in Days", color = "Lapse\nLength\n(Days)")
@@ -30,7 +30,7 @@ eaten_plot_gaps
 
 
 read.seals.base <- read.csv("Outputs/Reps_Fear_Effort_Lapses_gauntlet_seals_output.csv")
-read.seals.base <- read.seals.base[,-2]
+read.seals.base <- read.seals.base[-days,-2]
 colnames(read.seals.base) <- c("Day", 1:times)
 seals_for_plot_base <- melt(data = read.seals.base, id.vars = colnames(read.seals.base)[1], 
                             variable.name = "Iteration", value.name = "Gauntlet_Seals")
@@ -46,11 +46,18 @@ seals_plot_gaps <-
   scale_color_viridis(discrete = F, option = "turbo") +
   ylim(0, 75) +
   theme_classic(base_size = 12) +
-  theme(legend.position = "none") +
-  labs(y = "Number of Seals at the Gauntlet", x = "Day")
+  theme(legend.position = "inside",
+        legend.justification.inside = c(1, 1),
+        legend.title =  element_text(hjust = 1),
+        legend.text.position = "left") +
+  labs(y = "Number of Seals at the Gauntlet", x = "Day", color = "Lapse Length\n in Days")
 seals_plot_gaps
 
-# ggsave(filename = "harvest_effort_lapses_plot_G-1.A0.6.png", device = "png",
+harvest_effort_lapses_plot <- (eaten_plot_gaps | seals_plot_gaps) +
+  plot_layout(widths = c(2,3))
+harvest_effort_lapses_plot
+
+# ggsave(filename = "harvest_effort_lapses_plot_G-1.A0.3.png", device = "png",
 #        path = "Plots/Plot Outputs",
 #        width = 8, height = 4, units = "in",
 #       plot = harvest_effort_lapses_plot)

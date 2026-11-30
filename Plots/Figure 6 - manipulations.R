@@ -3,7 +3,8 @@ library(paletteer)
 library(ggplot2)
 library(patchwork)
 source("Plots/plotEaten.R")
-times <- 10
+times <- 500
+ymax <- 50
 
 # alpha
 read.alpha <- read.csv("Outputs/Reps_Fear_Manipulations_alpha_list.csv")
@@ -12,7 +13,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_alpha_salmon_eaten_outpu
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- alpha_range
 
-eaten_plot_alpha <- plotEaten(read.eaten, c(0, 35), 
+eaten_plot_alpha <- plotEaten(read.eaten, c(0, ymax), 
                               0.3, xlab = expression("Search and Capture Efficiency"~italic("\u03b1")), as.perc = T)
 
 # basex
@@ -23,7 +24,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_basex_salmon_eaten_outpu
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- base_x_range
 
-eaten_plot_basex <- plotEaten(read.eaten, c(0, 35), 0.01, 
+eaten_plot_basex <- plotEaten(read.eaten, c(0, ymax), 0.01, 
                               xlab = expression("Baseline X Value"~italic(X[base])), as.perc = T)
 
 # cmax
@@ -33,7 +34,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_cmax_salmon_eaten_output
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- cmax_range
 
-eaten_plot_cmax <- plotEaten(read.eaten, c(0, 35), 6, 
+eaten_plot_cmax <- plotEaten(read.eaten, c(0, ymax), 6, 
                              xlab = expression("Maximum Daily Consumption"~italic("\u03c4")), as.perc = T)
 
 # decay
@@ -43,7 +44,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_decay_salmon_eaten_outpu
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- decay_range
 
-eaten_plot_decay <- plotEaten(read.eaten, c(0, 35), 0.1, 
+eaten_plot_decay <- plotEaten(read.eaten, c(0, ymax), 0.1, 
                               xlab = expression("Foraging Learning Decay Rate"~italic(d)), as.perc = T)
 
 # gamma (not tested yet Oct 2026)
@@ -53,7 +54,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_gamma_salmon_eaten_outpu
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- gamma_range
 
-eaten_plot_gamma <- plotEaten(read.eaten, c(0, 35), 0, 
+eaten_plot_gamma <- plotEaten(read.eaten, c(0, ymax), 0, 
                               xlab = expression("Predator Dependence"~italic("\u03b3")), as.perc = T)
 
 # prop.spec
@@ -63,8 +64,8 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_prop_spec_salmon_eaten_o
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- prop_specialists_range
 
-eaten_plot_propspec <- plotEaten(read.eaten, c(0, 35), 0.3, 
-                                 xlab = expression("Specialist Proportion %"), as.perc = T)
+eaten_plot_propspec <- plotEaten(read.eaten, c(0, ymax), 0.3, 
+                                 xlab = expression("Specialist Proportion"), as.perc = T)
 
 # rec.height
 read.rec_height <- read.csv("Outputs/Reps_Fear_Manipulations_rec_height_list.csv")
@@ -73,7 +74,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_rec_height_salmon_eaten_
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- rec.height_range
 
-eaten_plot_height <- plotEaten(data = read.eaten, ylims = c(0, 35), nominal = sqrt(0.5), 
+eaten_plot_height <- plotEaten(data = read.eaten, ylims = c(0, ymax), nominal = sqrt(0.5), 
                                xlab = expression("Social Receptivity"~italic("\u03b8")), as.perc = T)
 
 # rec.width
@@ -83,7 +84,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_rec_width_salmon_eaten_o
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- rec.width_range
 
-eaten_plot_width <- plotEaten(read.eaten, c(0, 35), 15, 
+eaten_plot_width <- plotEaten(read.eaten, c(0, ymax), 15, 
                               xlab = expression("Width of the Receptivity Curve"~italic("z")), as.perc = T)
 
 # step
@@ -94,7 +95,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_step_salmon_eaten_output
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- step_range
 
-eaten_plot_step <- plotEaten(read.eaten, c(0, 35), 0.05, 
+eaten_plot_step <- plotEaten(read.eaten, c(0, ymax), 0.05, 
                              xlab = expression("Foraging Learning Rate"~italic("\u03c3")), as.perc = T)
 
 # w
@@ -104,7 +105,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_w_salmon_eaten_output.cs
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- w_range
 
-eaten_plot_w <- plotEaten(read.eaten, c(0, 35), 355, 
+eaten_plot_w <- plotEaten(read.eaten, c(0, ymax), 355, 
                           xlab = expression("Baseline Foraging Success"~italic("w")), as.perc = T)
 
 # learn.rate
@@ -114,7 +115,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_learn_rate_salmon_eaten_
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- learn_rate_range
 
-eaten_plot_L <- plotEaten(read.eaten, c(0, 35), 0.15, 
+eaten_plot_L <- plotEaten(read.eaten, c(0, ymax), 0.15, 
                           xlab = expression("Fear Learning Rate"~italic("L")), as.perc = T)
 
 # rho
@@ -124,7 +125,7 @@ read.eaten <- read.csv("Outputs/Reps_Fear_Manipulations_rho_salmon_eaten_output.
 colnames(read.eaten) <- c("Iteration", "Eaten")
 read.eaten$Value <- rho_range
 
-eaten_plot_rho <- plotEaten(read.eaten, c(0, 35), 0.05, 
+eaten_plot_rho <- plotEaten(read.eaten, c(0, ymax), 0.05, 
                             xlab = expression("Fear Learning Decay Rate"~italic("\u03c1")), as.perc = T)
 
 ### composite Plot vuilding
@@ -147,8 +148,8 @@ parameter_composite2 <- eaten_plot_propspec + eaten_plot_height + eaten_plot_wid
   eaten_plot_basex + eaten_plot_step + eaten_plot_decay +
   eaten_plot_alpha + eaten_plot_cmax + eaten_plot_w + 
   eaten_plot_gamma + eaten_plot_L + eaten_plot_rho +
-  plot_layout(axis_titles = "collect", ncol = 4)
-# ggsave(filename = "parameter_eaten_composite_plot_horizontal.png",
+  plot_layout(axis_titles = "collect", ncol = 3)
+# ggsave(filename = "parameter_eaten_composite_plot_vertical.png",
 #        plot = parameter_composite2,
 #        device = "png",
 #        path = "Plots/Plot Outputs",
