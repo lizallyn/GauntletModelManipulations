@@ -50,7 +50,7 @@ social_sensitivity_harvest_plot <-
   # geom_smooth(method = "lm") +
   geom_vline(xintercept = sqrt(0.5), linetype = 2) +
   scale_color_manual(values = c("#5182AF","#6DB562", "#F5A040")) + 
-  ylim(c(0, 50)) +
+  ylim(c(0, 75)) +
   theme_classic(base_size = 16) + 
   labs(y = "% Run Consumed", x = expression("Social Receptivity"~italic("\u03b8")), color = "Management \nScenario")
 social_sensitivity_harvest_plot
