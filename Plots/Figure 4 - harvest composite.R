@@ -124,6 +124,7 @@ killed_fear_during_low <- read.killed
 
 killed_all <- data.frame(Iteration = killed_base$Iteration, Base = killed_base$Killed,
                         Section120 = killed_nofear_during_low$Killed, Hunting = killed_fear_during_low$Killed)
+colMeans(killed_all)["Section120"]/colMeans(killed_all)["Hunting"]
 killed_all_long <- melt(killed_all, id.vars = colnames(killed_all)[1], variable.name = "Scenario", value.name = "Killed")
 
 ch1_scenario_killed_comp_boxplot <- ggplot(data = killed_all_long) +

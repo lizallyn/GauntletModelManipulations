@@ -153,8 +153,8 @@ parameter_composite2 <- eaten_plot_propspec + eaten_plot_height + eaten_plot_wid
 #        plot = parameter_composite2,
 #        device = "png",
 #        path = "Plots/Plot Outputs",
-#        width = 12,
-#        height = 10,
+#        width = 10,
+#        height = 12,
 #        units = "in")
 
 
